@@ -20,31 +20,25 @@ Installation & Setup
 
 1. Clone the repository
 
-bash
 git clone https://github.com/your-username/your-repo-name.git
 cd your-repo-name
-Use code with caution.
 
 2. Create and activate a virtual environment
 
-bash
 python -m venv venv
 # For Linux/macOS:
 source venv/bin/activate
 # For Windows:
 venv\Scripts\activate
-Use code with caution.
 
 3. Install dependencies
 
-bash
 pip install -r requirements.txt
-Use code with caution.
 
 4. Configure environment variables
 
 Create a .env file in the root directory based on .env.example:
-bash
+
 cp .env.example .env
 Use code with caution.
 Fill in your API keys inside .env:
@@ -52,13 +46,10 @@ env
 BOT_TOKEN=your_telegram_bot_token
 APIFY_API_KEY=your_apify_api_key
 GEMINI_API_KEY=your_google_gemini_api_key
-Use code with caution.
 
 5. Run the bot
 
-bash
 python main.py
-Use code with caution.
 
 Future Improvements
 
