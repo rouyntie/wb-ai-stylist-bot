@@ -18,25 +18,26 @@ async def scrape_all_queries(queries: list[str], max_items: int = 3) -> list[dic
         "maxItems": max_items * len(queries),
         "inStockOnly": True,
         "sort": "popular",
-        "scrapeProductDetails": False,
+        "scrapeProductDetails": True,
         "deliveryCity": "moscow",
         "currency": "rub"
     }
 
     # Start pars
-    run = await client.actor("memo23/wildberries-scraper").call(
+    finished_run = await client.actor("memo23/wildberries-scraper").call(
         run_input=run_data,
-        memory_mbytes=128,
+        memory_mbytes=4096,
     )
 
     clean_result = []
-    async for item in client.dataset(run.default_dataset_id).iterate_items():
+    async for item in client.dataset(finished_run.default_dataset_id).iterate_items(): 
         clean_result.append({
-            "id": item.get("id") or item.get("productId"),
+            "id": item.get("productId"),
             "title": item.get("name") or item.get("title"),
             "price": item.get("priceSale") or item.get("priceBasic"),
             "rating": item.get("rating"),
             "url": item.get("url"),
+            "image_url": (item.get("imageUrls") or [None])[0],
         })
     
     return clean_result
